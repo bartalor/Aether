@@ -25,6 +25,7 @@ static int                     g_listen_fd = -1;
 static std::thread             g_server_thread;
 static std::atomic<bool>       g_running{false};
 static std::vector<std::thread> g_client_threads;
+static std::vector<int>        g_client_fds;
 static std::mutex              g_clients_mutex;
 
 // ---------------------------------------------------------------------------
@@ -135,6 +136,7 @@ static void server_loop() {
                 ntohs(client_addr.sin_port));
 
         std::lock_guard<std::mutex> lock(g_clients_mutex);
+        g_client_fds.push_back(client_fd);
         g_client_threads.emplace_back(handle_tcp_client, client_fd);
     }
 
@@ -187,8 +189,12 @@ void stop_tcp_server() {
         g_server_thread.join();
 
     std::lock_guard<std::mutex> lock(g_clients_mutex);
+    for (int fd : g_client_fds) {
+        shutdown(fd, SHUT_RDWR);
+    }
     for (auto& t : g_client_threads) {
         if (t.joinable()) t.join();
     }
+    g_client_fds.clear();
     g_client_threads.clear();
 }
