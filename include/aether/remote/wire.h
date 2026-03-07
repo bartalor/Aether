@@ -1,5 +1,7 @@
 #pragma once
 
+#include "aether/constants.h"
+
 #include <cstdint>
 #include <cstddef>
 

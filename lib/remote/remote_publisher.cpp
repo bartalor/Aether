@@ -1,6 +1,4 @@
-#include "aether/remote_publisher.h"
-#include "aether/control.h"
-#include "aether/ring.h"
+#include "aether/remote/remote_publisher.h"
 
 #include <cassert>
 #include <cstring>
@@ -24,7 +22,7 @@ bool remote_publish(RemotePublisher& pub,
     assert(pub.fd >= 0);
 
     const uint32_t body_len = 4 + topic_len + data_len;
-    uint8_t body[4 + MAX_TOPIC_LEN + SLOT_DATA_SIZE];
+    uint8_t body[4 + MAX_TOPIC_LEN + MAX_PAYLOAD];
     if (body_len > sizeof(body)) return false;
 
     std::memcpy(body, &topic_len, 4);

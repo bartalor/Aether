@@ -1,6 +1,6 @@
 #pragma once
 
-#include "aether/wire.h"
+#include "aether/remote/wire.h"
 
 #include <cstdint>
 

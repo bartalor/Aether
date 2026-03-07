@@ -1,6 +1,6 @@
 #include "acceptor.h"
 #include "topic_registry.h"
-#include "aether/control.h"
+#include "aether/local/control.h"
 
 #include <sys/socket.h>  // socket, bind, listen, accept
 #include <sys/un.h>      // sockaddr_un

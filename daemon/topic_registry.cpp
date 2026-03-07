@@ -1,5 +1,5 @@
 #include "topic_registry.h"
-#include "aether/shm.h"
+#include "aether/local/shm.h"
 
 #include <sys/mman.h> // shm_unlink
 #include <cstdio>    // fprintf, snprintf

@@ -2,9 +2,9 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "doctest.h"
 
-#include "aether/subscribe.h"
-#include "aether/publish.h"
-#include "aether/consume.h"
+#include "aether/local/subscribe.h"
+#include "aether/local/publish.h"
+#include "aether/local/consume.h"
 
 #include <sys/wait.h>
 #include <unistd.h>

@@ -3,9 +3,9 @@
 #include "transport.h"
 #include "bench_common.h"
 
-#include "aether/subscribe.h"
-#include "aether/publish.h"
-#include "aether/consume.h"
+#include "aether/local/subscribe.h"
+#include "aether/local/publish.h"
+#include "aether/local/consume.h"
 
 #include <csignal>
 #include <sys/wait.h>

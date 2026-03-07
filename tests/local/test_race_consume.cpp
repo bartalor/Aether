@@ -1,6 +1,6 @@
-#include "aether/shm.h"
-#include "aether/publish.h"
-#include "aether/consume.h"
+#include "aether/local/shm.h"
+#include "aether/local/publish.h"
+#include "aether/local/consume.h"
 
 #include <atomic>
 #include <cstdio>

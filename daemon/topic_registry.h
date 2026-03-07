@@ -1,7 +1,7 @@
 #pragma once
 
-#include "aether/control.h"
-#include "aether/ring.h"
+#include "aether/local/control.h"
+#include "aether/local/ring.h"
 
 struct TopicInfo {
     char               shm_name[aether::MAX_SHM_NAME_LEN];

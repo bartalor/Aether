@@ -1,4 +1,4 @@
-#include "aether/publish.h"
+#include "aether/local/publish.h"
 
 #include <cstring>  // memcpy
 #include <cassert>

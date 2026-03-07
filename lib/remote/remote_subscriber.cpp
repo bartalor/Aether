@@ -1,4 +1,4 @@
-#include "aether/remote_subscriber.h"
+#include "aether/remote/remote_subscriber.h"
 
 #include <poll.h>
 

@@ -2,9 +2,9 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "doctest.h"
 
-#include "aether/control.h"
-#include "aether/shm.h"
-#include "aether/ring.h"
+#include "aether/local/control.h"
+#include "aether/local/shm.h"
+#include "aether/local/ring.h"
 
 #include <sys/socket.h>
 #include <sys/un.h>

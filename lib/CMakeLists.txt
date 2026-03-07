@@ -1,12 +1,12 @@
 # libaether — client library (publisher + subscriber API)
 
 add_library(aether SHARED
-    shm.cpp
-    publish.cpp
-    consume.cpp
-    subscribe.cpp
-    remote_publisher.cpp
-    remote_subscriber.cpp
+    local/shm.cpp
+    local/publish.cpp
+    local/consume.cpp
+    local/subscribe.cpp
+    remote/remote_publisher.cpp
+    remote/remote_subscriber.cpp
 )
 
 # -lrt is required on Linux for shm_open() and shm_unlink().

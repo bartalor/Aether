@@ -3,7 +3,7 @@
 // Shared infrastructure for all Aether benchmarks.
 // Provides daemon lifecycle, timing, and command-line argument parsing.
 
-#include "aether/control.h"
+#include "aether/local/control.h"
 
 #include <sys/stat.h>
 #include <time.h>

@@ -1,11 +1,12 @@
 #include "acceptor.h"
 #include "tcp_server.h"
 #include "topic_registry.h"
-#include "aether/control.h"
+#include "aether/local/control.h"
 
 #include <csignal>   // sigaction, sig_atomic_t
 #include <cstdio>    // fprintf, fopen, fclose
 #include <cstdlib>   // EXIT_FAILURE
+#include <cstring>   // strcmp
 #include <unistd.h>  // sleep, getpid, unlink
 
 // ---------------------------------------------------------------------------
@@ -46,8 +47,18 @@ static bool install_signal_handlers() {
 // Entry point
 // ---------------------------------------------------------------------------
 
-int main() {
-    fprintf(stderr, "[aetherd] starting\n");
+int main(int argc, char* argv[]) {
+    bool local_only = false;
+    for (int i = 1; i < argc; ++i) {
+        if (strcmp(argv[i], "--local-only") == 0) {
+            local_only = true;
+        } else {
+            fprintf(stderr, "Usage: aetherd [--local-only]\n");
+            return EXIT_FAILURE;
+        }
+    }
+
+    fprintf(stderr, "[aetherd] starting%s\n", local_only ? " (local-only)" : "");
 
     if (!install_signal_handlers()) {
         fprintf(stderr, "[aetherd] failed to install signal handlers\n");
@@ -64,7 +75,8 @@ int main() {
     fprintf(stderr, "[aetherd] ready (pid %d)\n", getpid());
 
     start_acceptor();
-    start_tcp_server();
+    if (!local_only)
+        start_tcp_server();
 
     // ---------------------------------------------------------------------------
     // Main loop — runs until SIGTERM is received
@@ -83,7 +95,8 @@ int main() {
     // ---------------------------------------------------------------------------
     fprintf(stderr, "[aetherd] shutting down\n");
 
-    stop_tcp_server();
+    if (!local_only)
+        stop_tcp_server();
     stop_acceptor();
     destroy_all_topics();
 

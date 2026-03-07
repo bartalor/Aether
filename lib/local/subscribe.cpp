@@ -1,6 +1,6 @@
-#include "aether/subscribe.h"
-#include "aether/shm.h"
-#include "aether/control.h"
+#include "aether/local/subscribe.h"
+#include "aether/local/shm.h"
+#include "aether/local/control.h"
 
 #include <sys/mman.h>    // munmap
 #include <sys/socket.h>  // socket, connect, send, recv, close

@@ -1,4 +1,4 @@
-#include "aether/shm.h"
+#include "aether/local/shm.h"
 
 #include <sys/mman.h>   // mmap, munmap, shm_open, shm_unlink
 #include <sys/stat.h>   // mode constants (S_IRUSR, S_IWUSR)

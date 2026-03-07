@@ -1,6 +1,6 @@
 #pragma once
 
-#include "aether/control.h"
+#include "aether/local/control.h"
 
 #include <sys/stat.h>
 #include <sys/wait.h>

@@ -1,9 +1,9 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "doctest.h"
 
-#include "aether/remote_publisher.h"
-#include "aether/remote_subscriber.h"
-#include "aether/ring.h"
+#include "aether/remote/remote_publisher.h"
+#include "aether/remote/remote_subscriber.h"
+#include "aether/remote/wire.h"
 
 #include <csignal>
 #include <cstring>
@@ -49,7 +49,7 @@ TEST_CASE("tcp pub then sub receives message") {
     REQUIRE(aether::remote_publish(pub, "test", 4, msg, strlen(msg)));
     aether::remote_disconnect(pub);
 
-    char buf[aether::SLOT_DATA_SIZE];
+    char buf[aether::MAX_PAYLOAD];
     int n = aether::remote_consume(sub, buf, sizeof(buf), 2000);
 
     CHECK(n == static_cast<int>(strlen(msg)));
@@ -77,7 +77,7 @@ TEST_CASE("tcp sub receives multiple messages") {
         char expected[32];
         int exp_len = snprintf(expected, sizeof(expected), "msg-%d", i);
 
-        char buf[aether::SLOT_DATA_SIZE];
+        char buf[aether::MAX_PAYLOAD];
         int n = aether::remote_consume(sub, buf, sizeof(buf), 2000);
 
         CHECK(n == exp_len);
@@ -93,7 +93,7 @@ TEST_CASE("tcp remote_consume times out when no messages") {
 
     auto sub = aether::remote_subscriber("127.0.0.1", "empty", 5);
 
-    char buf[aether::SLOT_DATA_SIZE];
+    char buf[aether::MAX_PAYLOAD];
     int n = aether::remote_consume(sub, buf, sizeof(buf), 500);
     CHECK(n == -1);
 

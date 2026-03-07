@@ -1,6 +1,6 @@
 #pragma once
 
-#include "aether/ring.h"
+#include "aether/local/ring.h"
 #include <cstddef>
 #include <cstdint>
 

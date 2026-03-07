@@ -6,7 +6,7 @@
 
 #include "bench_common.h"
 #include "aether/version.h"
-#include "aether/ring.h"
+#include "aether/local/ring.h"
 
 #include <sys/stat.h>
 #include <time.h>
